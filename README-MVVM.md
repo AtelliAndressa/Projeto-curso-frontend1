@@ -1,8 +1,12 @@
 ﻿# Aula prática: reconstruindo o perfil de usuário com MVVM
 
-Este roteiro reproduz a aplicação principal do zero em uma pasta nova. Inclui todos os arquivos necessários, suas responsabilidades, variáveis, funções, HTTP e quinze testes. Os comentários existentes nos testes foram preservados. O projeto monolítico permanece independente em `user-profile-original/`, com seu próprio roteiro.
+Este roteiro reproduz a aplicação principal do zero em uma pasta nova. 
+Inclui todos os arquivos necessários, suas responsabilidades, variáveis, funções, HTTP e quinze testes. 
 
-MVVM significa Model–View–ViewModel. Nesta aplicação React, a View é um componente observado pelo MobX; o ViewModel guarda o estado de apresentação e coordena a busca; o gateway encapsula o acesso HTTP. Há uma API local simulada para demonstração, sem banco, autenticação ou service locator; não é um backend de produção. O código é JavaScript com JSX, sem TypeScript.
+MVVM significa Model–View–ViewModel. Nesta aplicação React, a View é um componente observado pelo MobX; 
+o ViewModel guarda o estado de apresentação e coordena a busca; o gateway encapsula o acesso HTTP. 
+Há uma API local simulada para demonstração, sem banco, autenticação ou service locator; não é um backend de produção. 
+O código é JavaScript com JSX, sem TypeScript.
 
 ## 1. Preparação
 
@@ -13,9 +17,10 @@ node --version
 npm --version
 ```
 
-Se os comandos não forem reconhecidos, confira a instalação e reabra o terminal. O instalador oficial está em https://nodejs.org/. Git é opcional para reproduzir a aula.
+Se os comandos não forem reconhecidos, confira a instalação e reabra o terminal. 
+O instalador oficial está em https://nodejs.org/. Git é opcional para reproduzir a aula.
 
-## 2. Criar o projeto
+## 2. Criar o projeto ******************************************
 
 Em uma pasta de trabalho nova:
 
@@ -29,14 +34,16 @@ mkdir src/viewmodels
 mkdir src/views
 ```
 
-`mkdir` cria pastas, `cd` seleciona a pasta e `npm init -y` cria o pacote inicial. Mantenha `Models` com M maiúsculo, como nos imports do projeto. Em sistemas sensíveis a maiúsculas, nomes diferentes quebram os imports.
+`mkdir` cria pastas, `cd` seleciona a pasta e `npm init -y` cria o pacote inicial. 
+Mantenha `Models` com M maiúsculo, como nos imports do projeto. 
+Em sistemas sensíveis a maiúsculas, nomes diferentes quebram os imports.
 
 Estrutura que vamos montar:
 
 ```text
 aula-user-profile-mvvm/
 ├── package.json
-├── package-lock.json             # gerado pela instalação
+├── package-lock.json             
 ├── .gitignore
 ├── index.html
 ├── vite.config.mjs
@@ -55,7 +62,7 @@ aula-user-profile-mvvm/
         └── UserProfileView.test.js
 ```
 
-Os arquivos vazios de autenticação, serviços e botão da pasta original não fazem parte deste fluxo. Não precisam ser criados nesta reprodução. Não copie `user-profile-original/` para este novo projeto: ele é o exemplo separado.
+Os arquivos vazios de autenticação, serviços e botão da pasta original não fazem parte deste fluxo. Não precisam ser criados nesta reprodução.
 
 ## 3. Dependências e scripts
 
@@ -98,7 +105,28 @@ Instale os pacotes locais:
 npm install
 ```
 
-`node_modules/` contém os pacotes instalados. `package-lock.json` registra as versões resolvidas. Como `^` admite versões compatíveis mais novas, uma instalação futura pode resolver versões diferentes. Para reproduzir as versões já registradas neste projeto, copie seu lockfile junto do pacote e use `npm ci`. Esse comando exige lockfile compatível e recria `node_modules`.
+`node_modules/` contém os pacotes instalados. `package-lock.json` registra as versões resolvidas. 
+Como `^` admite versões compatíveis mais novas, uma instalação futura pode resolver versões diferentes. 
+Para reproduzir as versões já registradas neste projeto, copie seu lockfile junto do pacote e use `npm ci`. 
+Esse comando exige lockfile compatível e recria `node_modules`.
+
+### Alternativa: instalar os pacotes pelo terminal
+
+Se preferir manter o `package.json` criado pelo `npm init -y` da seção 2, execute os comandos abaixo na raiz da nova pasta. As faixas de versão são as mesmas do exemplo acima.
+
+```powershell
+npm install --save-prod 'react@^18.3.1' 'react-dom@^18.3.1' 'mobx@^6.13.0' 'mobx-react-lite@^4.0.7'
+npm install --save-dev 'vite@^6.4.0' 'jest@^29.7.0' 'jest-environment-jsdom@^29.7.0' 'babel-jest@^29.7.0' '@babel/core@^7.26.0' '@babel/preset-env@^7.26.0' '@babel/preset-react@^7.25.9' '@testing-library/react@^16.1.0' '@testing-library/dom@^10.4.0'
+```
+
+O primeiro comando registra React e MobX em `dependencies`. O segundo registra as ferramentas de desenvolvimento, build e testes em `devDependencies`. A API simulada usa `node:http`, incluído no Node.js.
+
+Configure também os scripts usados nas próximas etapas da aula.
+
+```powershell
+npm pkg set 'scripts.mock:api=node mock-api/server.cjs' 'scripts.dev=vite' 'scripts.build=vite build' 'scripts.preview=vite preview' 'scripts.test=jest'
+npm pkg set private=true --json
+```
 
 | Pacote | Finalidade |
 |---|---|
